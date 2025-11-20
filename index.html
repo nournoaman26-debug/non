@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Countdown Surprise</title>
+<style>
+    body {
+        background-color: #111;
+        color: #fff;
+        text-align: center;
+        font-family: "Cairo", sans-serif;
+        padding-top: 100px;
+    }
+    #countdown {
+        font-size: 50px;
+        font-weight: bold;
+        margin-top: 50px;
+    }
+    #surprise {
+        display: none;
+        margin-top: 100px;
+    }
+    #big-number {
+        font-size: 150px;
+        font-weight: bold;
+        color: #ff0055;
+        margin-bottom: 20px;
+    }
+    #love-text {
+        font-size: 40px;
+        color: #fff;
+    }
+</style>
+</head>
+<body>
+
+<h1>العد التنازلي للمفاجأة 🎁</h1>
+<div id="countdown"></div>
+
+<div id="surprise">
+    <div id="big-number">50</div>
+    <div id="love-text">أنا بحبك يا نون (❤)</div>
+</div>
+
+<script>
+    // تحديد وقت الهدف: النهارده الساعة 12 بالليل
+    let now = new Date();
+    let target = new Date();
+
+    target.setHours(24, 0, 0, 0); 
+    // 24 بدل 0 عشان يوصل لنهاية اليوم الحالي = 12 AM
+
+    function updateCountdown() {
+        let current = new Date().getTime();
+        let distance = target - current;
+
+        if (distance <= 0) {
+            document.getElementById("countdown").style.display = "none";
+            document.getElementById("surprise").style.display = "block";
+            return;
+        }
+
+        let hours = Math.floor((distance / (1000 * 60 * 60)));
+        let minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        let seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("countdown").innerHTML =
+            `${hours} : ${minutes} : ${seconds}`;
+    }
+
+    setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
